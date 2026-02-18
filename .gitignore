@@ -1,0 +1,41 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Data (raw/interim/processed 不入库)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Results / reports 默认不入库
+results/*
+reports/*
+!results/.gitkeep
+!reports/.gitkeep
+
+# Training artifacts
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+
+# Logs
+*.log
+wandb/
+mlruns/
