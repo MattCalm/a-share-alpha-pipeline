@@ -4,7 +4,11 @@ A-share event-driven alpha research workflow: ingest → align → feature engin
 
 ## Quickstart
 ```bash
-pip install -r requirements.txt
+conda env create -f environment.yml
+conda activate ashare-alpha-pipeline
+python scripts/run_pipeline.py
+python scripts/run_experiments.py
+python scripts/make_report.py
 
 python scripts/run_pipeline.py
 python scripts/run_experiments.py
