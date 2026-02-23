@@ -15,15 +15,16 @@ from src.db import init_db, read_news, read_prices
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--db-path", default="data/interim/mvp.sqlite")
-    parser.add_argument("--k", type=int, default=1)
-    parser.add_argument("--h", type=int, default=5)
+    parser.add_argument("--k", type=int, default=3, help="quant lookback for return/news/vol")
+    parser.add_argument("--h", type=int, default=1, help="prediction horizon, T+h")
+    parser.add_argument("--news-lookback-days", type=int, default=3, help="text window for past N days")
     parser.add_argument("--output", default="data/processed/samples.csv")
     args = parser.parse_args()
 
     init_db(args.db_path)
     prices = read_prices(args.db_path)
     news = read_news(args.db_path)
-    samples = build_samples(prices, news, k=args.k, h=args.h)
+    samples = build_samples(prices, news, k=args.k, h=args.h, news_lookback_days=args.news_lookback_days)
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
