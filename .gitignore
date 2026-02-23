@@ -19,6 +19,8 @@ data/raw/*
 data/interim/*
 data/processed/*
 !data/raw/.gitkeep
+!data/raw/news_seed.csv
+!data/raw/price_daily.csv
 !data/interim/.gitkeep
 !data/processed/.gitkeep
 

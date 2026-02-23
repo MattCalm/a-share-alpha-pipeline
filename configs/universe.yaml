@@ -1,0 +1,10 @@
+universe:
+  - name: "科华数据"
+    symbol: "002335"
+    exchange: "SZ"
+    aliases: ["科华数据", "科华"]
+
+  - name: "东方电气"
+    symbol: "600875"
+    exchange: "SH"
+    aliases: ["东方电气", "东方电气股份"]

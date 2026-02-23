@@ -1,43 +1,47 @@
-﻿# ashare-alpha-pipeline
+# a-share-alpha-pipeline
 
-A-share event-driven alpha research workflow: ingest → align → feature engineering → dataset build → train → evaluate → backtest → report.
+双股票（科华数据 + 东方电气）MVP：真实数据接入（CSV种子）+ 样本构建 + baseline 实验 + 报告输出。
 
-## Quickstart
+## 项目结构（MVP）
+
+```text
+a-share-alpha-pipeline/
+├─ configs/
+│  └─ universe.yaml
+├─ data/
+│  ├─ raw/
+│  │  ├─ news_seed.csv
+│  │  └─ price_daily.csv
+│  ├─ interim/
+│  └─ processed/
+├─ reports/
+├─ results/
+├─ scripts/
+│  ├─ ingest_price.py
+│  ├─ ingest_news.py
+│  ├─ run_pipeline.py
+│  ├─ run_experiments.py
+│  └─ make_report.py
+├─ src/
+│  ├─ db.py
+│  ├─ data.py
+│  ├─ models.py
+│  └─ train.py
+└─ README.md
+```
+
+## 快速运行
+
 ```bash
-conda env create -f environment.yml
-conda activate ashare-alpha-pipeline
-python scripts/run_pipeline.py
+python scripts/ingest_price.py
+python scripts/ingest_news.py
+python scripts/run_pipeline.py --k 1 --h 5
 python scripts/run_experiments.py
 python scripts/make_report.py
+```
 
-python scripts/run_pipeline.py
-python scripts/run_experiments.py
-python scripts/make_report.py
-Repo Structure
-src/: data / features / models / training / eval / backtest
-
-scripts/: runnable entrypoints
-
-configs/: experiment configs (YAML)
-
-results/: metrics tables
-
-reports/: generated reports
-
-Leakage Control
-event → effective trade date alignment
-
-numeric features shifted to avoid look-ahead
-
-time-based split (no shuffle)
-
-Roadmap
- baseline: text-only / numeric-only
-
- fusion: text + tabular
-
- temporal: K-day sequence modeling
-
- backtest: costs + turnover constraints
-
- report: one-page HTML summary
+输出文件：
+- 样本：`data/processed/samples.csv`
+- 实验指标：`results/metrics.json`
+- 预测结果：`results/predictions.csv`
+- 报告：`reports/mvp_report.md`

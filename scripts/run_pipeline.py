@@ -1,0 +1,35 @@
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.data import build_samples
+from src.db import init_db, read_news, read_prices
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--db-path", default="data/interim/mvp.sqlite")
+    parser.add_argument("--k", type=int, default=1)
+    parser.add_argument("--h", type=int, default=5)
+    parser.add_argument("--output", default="data/processed/samples.csv")
+    args = parser.parse_args()
+
+    init_db(args.db_path)
+    prices = read_prices(args.db_path)
+    news = read_news(args.db_path)
+    samples = build_samples(prices, news, k=args.k, h=args.h)
+
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    samples.to_csv(out, index=False)
+    print(f"pipeline done: {len(samples)} samples -> {out}")
+
+
+if __name__ == "__main__":
+    main()
