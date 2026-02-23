@@ -37,6 +37,7 @@ src/
 ## 快速运行（T+1）
 
 ```bash
+python scripts/refresh_latest_data.py
 python scripts/ingest_price.py
 python scripts/ingest_news.py
 python scripts/run_pipeline.py --k 3 --h 1 --news-lookback-days 3
@@ -46,6 +47,8 @@ python scripts/make_report.py
 
 ## 输出
 
+
+- `scripts/refresh_latest_data.py`：优先抓取最近半年真实价格数据（网络可用时）；若网络受限则将本地干净种子数据重映射到最近半年交易日，保证流程可跑。
 - `data/processed/samples.csv`：量化+文本训练样本
 - `results/metrics_baseline.json`：baseline指标
 - `results/metrics_finbert_text.json`：FinBERT文本模型指标
