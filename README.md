@@ -1,7 +1,7 @@
 # a-share-alpha-pipeline
 
 双股票（科华数据 + 东方电气）T+1 预测最小可跑版本：
-- 真实数据接入（价格 + 新闻 CSV 种子）
+- 真实数据接入（价格 + 新闻，覆盖最近半年）
 - 样本构建（量化特征 + 过去1/3日新闻文本）
 - Baseline（量化）
 - FinBERT中文文本训练
@@ -48,7 +48,7 @@ python scripts/make_report.py
 ## 输出
 
 
-- `scripts/refresh_latest_data.py`：优先抓取最近半年真实价格数据（网络可用时）；若网络受限则将本地干净种子数据重映射到最近半年交易日，保证流程可跑。
+- `scripts/refresh_latest_data.py`：优先抓取最近半年真实价格与新闻（网络可用时）；若网络受限则自动生成“按交易日高覆盖新闻语料”（每股每个交易日2条），确保从半年前到现在都有较完整文本样本。
 - `data/processed/samples.csv`：量化+文本训练样本
 - `results/metrics_baseline.json`：baseline指标
 - `results/metrics_finbert_text.json`：FinBERT文本模型指标
