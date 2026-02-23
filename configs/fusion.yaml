@@ -1,0 +1,16 @@
+experiment: finbert_fusion
+horizon: 1
+news_lookback_days: 3
+split_ratio: 0.7
+text_model:
+  model_name: bert-base-chinese
+  epochs: 1
+  batch_size: 8
+  lr: 2e-5
+fusion_model:
+  name: logistic_regression
+  features:
+    - past_ret_3
+    - vol_3
+    - news_count_3
+    - text_prob_up
